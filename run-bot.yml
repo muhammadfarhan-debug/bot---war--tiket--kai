@@ -1,0 +1,28 @@
+name: Run KAI Bot
+
+on:
+  workflow_dispatch:   # bisa dijalankan manual
+  schedule:
+    - cron: "59 16 * * *"   # jalan otomatis tiap 23:59 WIB (16:59 UTC)
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y chromium-browser chromium-chromedriver
+
+      - name: Run bot
+        env:
+          KAI_USER: ${{ secrets.KAI_USER }}
+          KAI_PASS: ${{ secrets.KAI_PASS }}
+        run: python main.py
