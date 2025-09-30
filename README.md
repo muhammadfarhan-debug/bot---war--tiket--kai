@@ -1,1 +1,1 @@
-# bot---war--tiket--kai
+# war-tiket-kai
